@@ -54,3 +54,47 @@ $taches = $stmt->fetchAll(PDO::FETCH_OBJ); // Enregistrer dans la variable $tach
 
 // ... Le reste du fichier index.php (structure HTML) suit.
 ?>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">TodoList [cite: 7]</a>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <h2>Gestion des Tâches</h2>
+
+        <form method="POST" action="index.php" class="mb-4">
+            <div class="input-group">
+                <input type="text" name="title" class="form-control" placeholder="Task Title" required>
+                <button type="submit" name="action" value="new" class="btn btn-primary">Add</button>
+            </div>
+        </form>
+
+        <ul class="list-group">
+            <?php foreach ($taches as $tache): ?>
+                <?php
+                // Déterminer la classe CSS en fonction de l'état 'done' [cite: 75]
+                $class = $tache->done ? 'list-group-item-success' : 'list-group-item-warning';
+                $button_text = $tache->done ? 'Undo' : 'Done';
+                ?>
+                
+                <li class="list-group-item d-flex justify-content-between align-items-center <?php echo $class; ?>">
+                    <span><?php echo htmlspecialchars($tache->title); ?></span>
+
+                    <form method="POST" action="index.php" class="d-inline-flex">
+                        <input type="hidden" name="id" value="<?php echo $tache->id; ?>">
+                        
+                        <button type="submit" name="action" value="toggle" class="btn btn-sm btn-info me-2">
+                            <?php echo $button_text; ?>
+                        </button>
+                        
+                        <button type="submit" name="action" value="delete" class="btn btn-sm btn-danger">
+                            X
+                        </button>
+                    </form>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</body>
+</html>
