@@ -1,52 +1,20 @@
 <?php
-session_start();
+// Database connection parameters. [cite: 27]
+define('DB_USER', 'root'); // [cite: 28]
+define('DB_PASS', ''); // [cite: 29]
+define('DB_NAME', 'todolist'); // [cite: 31]
+define('DB_HOST', '127.0.0.1'); // [cite: 31]
+define('DB_PORT', '3306'); // [cite: 32]
 
-// Initialiser la liste si elle n'existe pas
-if (!isset($_SESSION['todos'])) {
-    $_SESSION['todos'] = [];
-}
+// Le code Back-end de connexion et de traitement d'action viendra ici.
 
-// Ajouter une tâche
-if (isset($_POST['task']) && !empty($_POST['task'])) {
-    $_SESSION['todos'][] = $_POST['task'];
-}
-
-// Supprimer une tâche
-if (isset($_GET['delete'])) {
-    $index = $_GET['delete'];
-    unset($_SESSION['todos'][$index]);
-    $_SESSION['todos'] = array_values($_SESSION['todos']); // Réindexer
-}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Todo List en PHP</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        ul { list-style-type: none; padding: 0; }
-        li { margin: 5px 0; }
-        .delete { color: red; text-decoration: none; margin-left: 10px; }
-    </style>
-</head>
+    <title>TodoList</title>
+    </head>
 <body>
-    <h1>📝 Ma Todo List</h1>
-
-    <!-- Formulaire pour ajouter une tâche -->
-    <form method="post">
-        <input type="text" name="task" placeholder="Nouvelle tâche..." required>
-        <button type="submit">Ajouter</button>
-    </form>
-
-    <!-- Affichage des tâches -->
-    <ul>
-        <?php foreach ($_SESSION['todos'] as $index => $task): ?>
-            <li>
-                <?= htmlspecialchars($task) ?>
-                <a class="delete" href="?delete=<?= $index ?>">❌ Supprimer</a>
-            </li>
-        <?php endforeach; ?>
-    </ul>
-</body>
+    </body>
 </html>
